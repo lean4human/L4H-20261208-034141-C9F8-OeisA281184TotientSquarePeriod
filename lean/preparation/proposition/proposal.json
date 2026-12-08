@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ and $C$ satisfy $H(0)=0$, $H'=C^3$, and $C=\\cosh H$.",
+      "id": "formal-primitive-and-cosh",
+      "lean_fragment": "PowerSeries.constantCoeff H = 0 ∧\n    PowerSeries.derivative H = C ^ 3 ∧\n    C = PowerSeries.C (1 / 2 : ℚ) *\n      ((PowerSeries.exp ℚ).subst H + (PowerSeries.exp ℚ).subst (-H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S$ satisfy $S(0)=0$ and $S'=(1+S^2)^2$.",
+      "id": "source-s-and-logarithmic-derivative",
+      "lean_fragment": "PowerSeries.constantCoeff S = 0 ∧\n    PowerSeries.derivative S = (1 + S ^ 2) ^ 2 ∧\n    PowerSeries.derivative (PowerSeries.logOf (C + S)) = C ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $a(n)=(2n)![x^{2n}]C^3$ for $n\\ge0$, with $a(0)=1$ and $a(1)=3$.",
+      "id": "integer-even-exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (a n : ℚ) =\n        ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C ^ 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Peter Bala conjectured that, for every positive integer $k$, the integer sequence $a(n)$ reduced modulo $k$ is eventually periodic with period dividing $\\varphi(k)^2$, where $\\varphi$ denotes Euler’s totient function.",
+      "id": "all-positive-moduli-and-eventual-period",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ N : ℕ,\n        ∀ n : ℕ, N ≤ n →\n          Int.ModEq (k : ℤ) (a (n + (Nat.totient k) ^ 2)) (a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c0a4642fbca302800b15a2fcbe7898727c602721",
+  "reading": {
+    "en": {
+      "contribution": "The proposition constructs the defining formal series and integer exponential coefficients and establishes the specified totient-square congruence on a tail for each modulus.",
+      "credit": "Peter Bala posed the conjecture in the OEIS A281184 COMMENT dated February 16, 2026. The sequence entry credits Paul D. Hanna on January 17, 2017. Lien-Hung Su gives a written proof in Corollary 3.3 of the Zenodo preprint v1 dated October 31, 2026, DOI 10.5281/zenodo.23835577. The pinned TrureTuring declaration supplies the formal proof.",
+      "motivation": "Bala's OEIS comment asks whether Euler's totient controls the tail period of the integer coefficients of this inverse-function series for each positive modulus.",
+      "statement": "Work in the ring of formal power series $\\mathbb Q[[x]]$. Let $H$ and $C$ satisfy $H(0)=0$, $H'=C^3$, and $C=\\cosh H$. Let $S$ satisfy $S(0)=0$ and $S'=(1+S^2)^2$. The source gives the exponential generating function\n$$\n\\frac{d}{dx}\\log(C+S)=C^3=\\sum_{n\\ge0}a(n)\\frac{x^{2n}}{(2n)!}.\n$$\nThus $a(n)=(2n)![x^{2n}]C^3$ for $n\\ge0$, with $a(0)=1$ and $a(1)=3$.\n\nPeter Bala conjectured that, for every positive integer $k$, the integer sequence $a(n)$ reduced modulo $k$ is eventually periodic with period dividing $\\varphi(k)^2$, where $\\varphi$ denotes Euler’s totient function. Equivalently, for each $k\\ge1$ there exists an integer $N\\ge0$ such that\n$$\na(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).\n$$\nLien-Hung Su gives a written solution in Corollary 3.3 of his 2026 manuscript. The cited TrureTuring theorem supplies a Lean proof of this shift congruence and the existence of the source series and their integer sequence.",
+      "title": "Bala’s totient-square period conjecture for OEIS A281184"
+    },
+    "zh": {
+      "contribution": "命题构造定义数列的形式幂级数及整数指数型系数，并证明对每个正模数，充分大的下标都满足欧拉函数平方移位同余。",
+      "credit": "Peter Bala 于 2026 年 2 月 16 日在 OEIS A281184 的 COMMENT 提出猜想。条目的 %A 署名 Paul D. Hanna，日期为 2017 年 1 月 17 日。Lien-Hung Su 于 2026 年 10 月 31 日发布的 Zenodo 预印本 v1 在推论 3.3 给出书面证明。形式化证明见固定 TrureTuring 声明。",
+      "motivation": "Bala 在 OEIS 评论中提出，欧拉函数的平方是否控制这一反函数数列在每个正模数下的最终周期。",
+      "statement": "在形式幂级数环 $\\mathbb Q[[x]]$ 中，令 $H$ 和 $C$ 满足 $H(0)=0$、$H'=C^3$、$C=\\cosh H$。令 $S$ 满足 $S(0)=0$、$S'=(1+S^2)^2$。原条目给出的指数型生成函数为\n$$\n\\frac{d}{dx}\\log(C+S)=C^3=\\sum_{n\\ge0}a(n)\\frac{x^{2n}}{(2n)!}.\n$$\n因此 $a(n)=(2n)![x^{2n}]C^3$，下标从 $n=0$ 开始，且 $a(0)=1$、$a(1)=3$。\n\nPeter Bala 猜想，对每个正整数 $k$，整数序列 $a(n)$ 模 $k$ 最终周期，且周期整除 $\\varphi(k)^2$，其中 $\\varphi$ 为欧拉函数。等价地，对每个 $k\\ge1$，存在整数 $N\\ge0$ 使得\n$$\na(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).\n$$\nLien-Hung Su 在其 2026 年文稿的推论 3.3 中给出了书面解答。所引 TrureTuring 定理在 Lean 中证明了该移位同余，并给出了源级数与整数序列的存在性。",
+      "title": "Peter Bala 关于 OEIS A281184 的欧拉函数平方周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-034141-C9F8-OeisA281184TotientSquarePeriod",
+  "review_scope": {
+    "boundary_cases": "The offset is zero with initial exponential coefficients 1, 3, 57. The primitive has zero constant term and C+S has constant term one. The modulus-one and modulus-two shifts are one.",
+    "correspondence": {
+      "conclusion": "The integer sequence determined by the even EGF is eventually invariant modulo each positive integer under the shift by the square of the Euler totient.",
+      "correspondence": "The series and integer witnesses are unique where appropriate by the formal ODE recursions and injective rational cast. The eventual period divisibility statement and the prescribed shift are equivalent. The frozen proposition is definitionally equivalent to the independently compiled pinned TrureTuring claim.",
+      "definitions": "The zero-constant integral of C^3 is H, the compositional inverse of the zero-constant integral of sech^3. C=cosh H and S=sinh H realize the source flow, with C^2-S^2=1. Their logarithmic derivative is C^3, whose even EGF coefficients are the given integers.",
+      "hypotheses": "All series are formal over Q, with the source initial constants. Each modulus is a positive integer. The tail begins at a natural threshold for that modulus.",
+      "reviewer": "site-review-m0yeYX_b_TIKLm_vIGSJTXOghU1YVpRCXwFIm_2u_8Q",
+      "scope": "The exact target is the dated A281184 COMMENT conjecture. The separately described pattern in the modulus-11 example, Su's more specific row theorem in Proposition 3.4, and other OEIS sequence columns have their own scopes.",
+      "source_statement": "The production manuscripts agree with the dated OEIS A281184 conjecture on all positive moduli and the source NAME, FORMULA, examples, and offset defining its sequence."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib with Lean v4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The compiled solution uses TrureTuring revision 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f, declaration D5.S1.Recurrence.Periodic.BalaA281184TotientSquarePeriod.result.",
+    "domains": "H, C and S lie in Q[[x]]. The sequence has integer values and zero-based natural indices. Moduli are positive naturals cast to integers for Int.ModEq.",
+    "nonvacuity": "The integral flow on Z[s,c]/(c^2-s^2-1) with evaluation at (0,1) constructs all series and integer witnesses, and every tail contains infinitely many natural indices.",
+    "preparer": "site-publication-c0a4642fbca302800b15a2fcbe7898727c602721",
+    "reviewer": "site-review-m0yeYX_b_TIKLm_vIGSJTXOghU1YVpRCXwFIm_2u_8Q",
+    "source_sha256": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af",
+    "target_digest": "6504967dae2c7d2f0be2e43b902f289362d6309c280249d2c15880271b55b418"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A281184, COMMENT (%C), Peter Bala, February 16, 2026, on eventual periods modulo each positive integer.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in the February 16, 2026 OEIS comment. Lien-Hung Su’s Corollary 3.3 (p. 5, October 31, 2026, DOI 10.5281/zenodo.23835577) gives a written solution for all positive moduli. The cited TrureTuring declaration gives a kernel-checked proof of the source-defined claim.",
+    "revision": "c0a4642fbca302800b15a2fcbe7898727c602721",
+    "sha256": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af"
+  },
+  "source_digest": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af",
+  "sources": {
+    "README.md": {
+      "sha256": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (H C S : PowerSeries ℚ),\n    PowerSeries.constantCoeff H = 0 ∧\n    PowerSeries.derivative H = C ^ 3 ∧\n    C = PowerSeries.C (1 / 2 : ℚ) *\n      ((PowerSeries.exp ℚ).subst H + (PowerSeries.exp ℚ).subst (-H)) ∧\n    PowerSeries.constantCoeff S = 0 ∧\n    PowerSeries.derivative S = (1 + S ^ 2) ^ 2 ∧\n    PowerSeries.derivative (PowerSeries.logOf (C + S)) = C ^ 3 ∧\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (a n : ℚ) =\n        ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C ^ 3)) ∧\n      ∀ k : ℕ, 1 ≤ k → ∃ N : ℕ,\n        ∀ n : ℕ, N ≤ n →\n          Int.ModEq (k : ℤ) (a (n + (Nat.totient k) ^ 2)) (a n)\n",
+    "state": "preparing",
+    "target_digest": "6504967dae2c7d2f0be2e43b902f289362d6309c280249d2c15880271b55b418"
+  },
+  "target_id": "proposition"
+}
