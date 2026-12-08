@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "H has constant term zero, linear coefficient one, and C has constant term one.",
+      "clause": "formal-primitive-and-cosh",
+      "conclusion": "The initial value problem H'=cosh(H)^3 fixes H and hence C coefficient by coefficient.",
+      "definitions": "Half the sum of the formal exponential substitutions at H and -H is the formal cosh. The constant term equation selects the zero-constant primitive.",
+      "dependencies": "Mathlib formal exp, substitution and derivative. TrureTuring constant_H, derivative_H, and cosh_identity instantiate these clauses.",
+      "hypotheses": "The coefficients lie in Q, and H has zero constant term so both formal substitutions are defined.",
+      "nonvacuity": "The integral flow gives C and the zero-constant formal primitive H. Equivalently H reverses the zero-constant primitive of sech(x)^3.",
+      "quantifiers": "The target existentially quantifies rational formal series H and C.",
+      "scope_and_credit": "This is the formal version of OEIS A281184 FORMULA (3.b) and (5.e), with the related A281181 definition of C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S starts with x. At degree zero the logarithmic derivative is one.",
+      "clause": "source-s-and-logarithmic-derivative",
+      "conclusion": "The Lean clauses encode the defining equation of S and derivative of the formal logarithm in the EGF display immediately following the excerpt.",
+      "definitions": "S is the unique zero-constant solution of its displayed quartic differential equation. With C=cosh H and S=sinh H, C+S=exp H.",
+      "dependencies": "Mathlib logOf and derivative, with the upstream A281180_ode and log_derivative proofs.",
+      "hypotheses": "The initial terms are S(0)=0 and C(0)=1. Hence C+S has constant term one for the formal logarithm.",
+      "nonvacuity": "The flow specializing D(s)=c^4 and D(c)=sc^3 preserves c^2-s^2=1 and supplies S and C. It yields S'=C^4=(1+S^2)^2.",
+      "quantifiers": "S is a rational formal series quantified together with H and C.",
+      "scope_and_credit": "The derivative of log(C+S) is the OEIS NAME identity and is also in FORMULA (4.c). FORMULA (2.a) and A281180 give S with the stated zero constant term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset 0,2 specifies initial index zero. The initial values are 1, 3, 57 and 2739 by the source EGF and integral recurrence. The identity includes n=0 with 0!=1.",
+      "clause": "integer-even-exponential-coefficients",
+      "conclusion": "The Lean equality identifies every a(n) after casting to Q and requires actual integer witnesses.",
+      "definitions": "PowerSeries.coeff is the ordinary coefficient at degree 2n. Multiplying by (2n)! gives the exponential coefficient. H and S are odd and C is even by uniqueness and substitution of -x, so C^3 has just the indicated even powers.",
+      "dependencies": "TrureTuring evenSequence and even_sequence_coefficient, with eCoeff definitionally unfolding to the factorial-scaled ordinary coefficient.",
+      "hypotheses": "The series is the uniquely determined C^3 of the preceding clauses.",
+      "nonvacuity": "The value (D^(2n)c^3)(0,1) is an integer and the formal flow identifies it with (2n)![x^(2n)]C^3.",
+      "quantifiers": "The single sequence a maps every natural index n, starting with zero, to an integer.",
+      "scope_and_credit": "OEIS A281184 offsets and EGF agree with Su's b_(2,3)(n) in Corollary 3.3 and Appendix A.4. A281180's separate n-1 reindexing does not enter this identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 is trivial and k=2 has eventual shift one. k=0 is outside the conjecture. Both even and odd prime powers and arbitrary composites are in scope.",
+      "clause": "all-positive-moduli-and-eventual-period",
+      "conclusion": "A period dividing the totient square can be iterated to get the stated shift. Conversely that square is positive and itself is a period. Dividing it by the least positive eventual period leaves a remainder that would also be a period if nonzero.",
+      "definitions": "Nat.totient is Euler's totient and Int.ModEq is integer congruence after casting the positive natural modulus.",
+      "dependencies": "TrureTuring even_sequence_period at q=3 and observable exponent 3 uses odd-prime and 2-primary proofs and combines their shifts by totient divisibility and the Chinese remainder theorem.",
+      "hypotheses": "Positivity is the only modulus hypothesis. No prime, oddness, coprimality or squarefreeness assumption occurs.",
+      "nonvacuity": "The universal congruence is about the constructed source sequence and each positive modulus has infinitely many indices at or above its threshold.",
+      "quantifiers": "For each natural modulus k at least one, a threshold N may depend on k. The same prescribed shift works for all n at or above N.",
+      "scope_and_credit": "Bala's dated COMMENT gives this all-positive-moduli statement. Su's Corollary 3.3 also gives a period dividing half the totient square for k≥3. Su's Proposition 3.6 calculates the separate modulus-11 period 25 from n=1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3729a8944598e8ffccb4c5215b62411a6e228d7eca4ec230e9ca4b35f8db0f4",
+  "repository": "lean4human/L4H-20261208-034141-C9F8-OeisA281184TotientSquarePeriod",
+  "reviewer_operation": "site-review-m0yeYX_b_TIKLm_vIGSJTXOghU1YVpRCXwFIm_2u_8Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the production English manuscript and Chinese translation with the OEIS NAME, FORMULA and offset 0,2 and Peter Bala's February 16, 2026 COMMENT. The review anchors cover the defining primitive, the linked series and logarithmic derivative, the factorial-scaled integer sequence, and both directions of the eventual-period equivalence for all positive moduli. Su's v1 Corollary 3.3, with the all-modulus theorem in Theorem 3.2 and exact identification in Appendix A.4, gives the written solution. Proposition 3.4 concerns a separate row recurrence, and the modulus-11 result is separately given in Proposition 3.6. The frozen Target.lean and the complete candidate Solution.lean compiled from production and the pinned Git sources.",
+  "source_digest": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af",
+  "target_id": "proposition"
+}

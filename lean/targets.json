@@ -24,6 +24,30 @@
           "value": "欧拉函数平方给出了这个反函数数列对所有正整数模数都适用的最终周期。命题同时把这些同余与 OEIS 指数型生成函数的整数系数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset is zero with initial exponential coefficients 1, 3, 57. The primitive has zero constant term and C+S has constant term one. The modulus-one and modulus-two shifts are one.",
+        "correspondence": {
+          "conclusion": "The integer sequence determined by the even EGF is eventually invariant modulo each positive integer under the shift by the square of the Euler totient.",
+          "correspondence": "The series and integer witnesses are unique where appropriate by the formal ODE recursions and injective rational cast. The eventual period divisibility statement and the prescribed shift are equivalent. The frozen proposition is definitionally equivalent to the independently compiled pinned TrureTuring claim.",
+          "definitions": "The zero-constant integral of C^3 is H, the compositional inverse of the zero-constant integral of sech^3. C=cosh H and S=sinh H realize the source flow, with C^2-S^2=1. Their logarithmic derivative is C^3, whose even EGF coefficients are the given integers.",
+          "hypotheses": "All series are formal over Q, with the source initial constants. Each modulus is a positive integer. The tail begins at a natural threshold for that modulus.",
+          "reviewer": "site-review-m0yeYX_b_TIKLm_vIGSJTXOghU1YVpRCXwFIm_2u_8Q",
+          "scope": "The exact target is the dated A281184 COMMENT conjecture. The separately described pattern in the modulus-11 example, Su's more specific row theorem in Proposition 3.4, and other OEIS sequence columns have their own scopes.",
+          "source_statement": "The production manuscripts agree with the dated OEIS A281184 conjecture on all positive moduli and the source NAME, FORMULA, examples, and offset defining its sequence."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib with Lean v4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The compiled solution uses TrureTuring revision 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f, declaration D5.S1.Recurrence.Periodic.BalaA281184TotientSquarePeriod.result.",
+        "domains": "H, C and S lie in Q[[x]]. The sequence has integer values and zero-based natural indices. Moduli are positive naturals cast to integers for Int.ModEq.",
+        "evidence": {
+          "audit_sha256": "3b067177578cc93805fb6d35b875a838e7dea79df4280e8e0f121ad0e27e7880",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3729a8944598e8ffccb4c5215b62411a6e228d7eca4ec230e9ca4b35f8db0f4"
+        },
+        "nonvacuity": "The integral flow on Z[s,c]/(c^2-s^2-1) with evaluation at (0,1) constructs all series and integer witnesses, and every tail contains infinitely many natural indices.",
+        "preparer": "site-publication-c0a4642fbca302800b15a2fcbe7898727c602721",
+        "reviewer": "site-review-m0yeYX_b_TIKLm_vIGSJTXOghU1YVpRCXwFIm_2u_8Q",
+        "source_sha256": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af",
+        "target_digest": "6504967dae2c7d2f0be2e43b902f289362d6309c280249d2c15880271b55b418"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "c0a4642fbca302800b15a2fcbe7898727c602721",
         "sha256": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6504967dae2c7d2f0be2e43b902f289362d6309c280249d2c15880271b55b418"
     }
   }
