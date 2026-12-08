@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-034141-C9F8-OeisA281184TotientSquarePeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in the ring of formal power series $\\mathbb Q[[x]]$. Let $H$ and $C$ satisfy $H(0)=0$, $H'=C^3$, and $C=\\cosh H$. Let $S$ satisfy $S(0)=0$ and $S'=(1+S^2)^2$. The source gives the exponential generating function\n$$\n\\frac{d}{dx}\\log(C+S)=C^3=\\sum_{n\\ge0}a(n)\\frac{x^{2n}}{(2n)!}.\n$$\nThus $a(n)=(2n)![x^{2n}]C^3$ for $n\\ge0$, with $a(0)=1$ and $a(1)=3$.\n\nPeter Bala conjectured that, for every positive integer $k$, the integer sequence $a(n)$ reduced modulo $k$ is eventually periodic with period dividing $\\varphi(k)^2$, where $\\varphi$ denotes Euler’s totient function. Equivalently, for each $k\\ge1$ there exists an integer $N\\ge0$ such that\n$$\na(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).\n$$\nLien-Hung Su gives a written solution in Corollary 3.3 of his 2026 manuscript. The cited TrureTuring theorem supplies a Lean proof of this shift congruence and the existence of the source series and their integer sequence.",
+          "title": "Bala’s totient-square period conjecture for OEIS A281184",
+          "value": "A totient-square shift gives a uniform eventual period for this inverse-function sequence across all positive moduli. The same statement ties those congruences to the integer coefficients of the OEIS exponential series."
+        },
+        "zh": {
+          "statement": "在形式幂级数环 $\\mathbb Q[[x]]$ 中，令 $H$ 和 $C$ 满足 $H(0)=0$、$H'=C^3$、$C=\\cosh H$。令 $S$ 满足 $S(0)=0$、$S'=(1+S^2)^2$。原条目给出的指数型生成函数为\n$$\n\\frac{d}{dx}\\log(C+S)=C^3=\\sum_{n\\ge0}a(n)\\frac{x^{2n}}{(2n)!}.\n$$\n因此 $a(n)=(2n)![x^{2n}]C^3$，下标从 $n=0$ 开始，且 $a(0)=1$、$a(1)=3$。\n\nPeter Bala 猜想，对每个正整数 $k$，整数序列 $a(n)$ 模 $k$ 最终周期，且周期整除 $\\varphi(k)^2$，其中 $\\varphi$ 为欧拉函数。等价地，对每个 $k\\ge1$，存在整数 $N\\ge0$ 使得\n$$\na(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).\n$$\nLien-Hung Su 在其 2026 年文稿的推论 3.3 中给出了书面解答。所引 TrureTuring 定理在 Lean 中证明了该移位同余，并给出了源级数与整数序列的存在性。",
+          "title": "Peter Bala 关于 OEIS A281184 的欧拉函数平方周期猜想",
+          "value": "欧拉函数平方给出了这个反函数数列对所有正整数模数都适用的最终周期。命题同时把这些同余与 OEIS 指数型生成函数的整数系数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A281184, COMMENT (%C), Peter Bala, February 16, 2026, on eventual periods modulo each positive integer.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in the February 16, 2026 OEIS comment. Lien-Hung Su’s Corollary 3.3 (p. 5, October 31, 2026, DOI 10.5281/zenodo.23835577) gives a written solution for all positive moduli. The cited TrureTuring declaration gives a kernel-checked proof of the source-defined claim.",
+        "revision": "c0a4642fbca302800b15a2fcbe7898727c602721",
+        "sha256": "685add9a15043df59d21c4d6d97744e9280d2fb0fd26f175fc3f445834a2f4af"
+      },
+      "state": "preparing",
+      "target_digest": "6504967dae2c7d2f0be2e43b902f289362d6309c280249d2c15880271b55b418"
+    }
+  }
 }
